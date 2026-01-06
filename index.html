@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+  <meta charset="UTF-8">
+  <title>Kuri MK Grace ❤️</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #a8ff78, #78ffd6);
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      transition: background 0.5s;
+    }
+
+    body.dark {
+      background: linear-gradient(135deg, #004d00, #006600);
+    }
+
+    .card {
+      display: flex;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 20px;
+      border-radius: 20px;
+      max-width: 700px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .content {
+      text-align: center;
+      flex: 1;
+    }
+
+    #msg {
+      color: black; /* messages zisa n'umukara */
+      font-size: 18px;
+      margin-bottom: 10px;
+      min-height: 24px;
+      font-weight: bold;
+    }
+
+    .heart {
+      font-size: 36px;
+      animation: beat 1s infinite;
+      margin: 10px 0;
+      color: #00ff00;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    button {
+      margin: 5px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 25px;
+      background: #00ff00;
+      color: #004d00;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    button:hover {
+      background: #00cc00;
+      color: #fff;
+    }
+
+    .footer {
+      margin-top: 10px;
+      font-size: 13px;
+      opacity: 0.9;
+      color: #00ff00;
+    }
+
+    input {
+      padding: 8px;
+      border-radius: 20px;
+      border: 2px solid #00ff00;
+      width: 90%;
+      margin-top: 5px;
+      text-align: center;
+      color: #004d00;
+      font-weight: bold;
+    }
+
+    iframe {
+      margin-top: 10px;
+      width: 100%;
+      height: 180px;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🔒 PASSWORD SCREEN -->
+  <div class="card" id="lock">
+    <div class="content">
+      <h2>❤️ Kuri MK Grace ❤️</h2>
+      <p>Injiza ijambo ry'ibanga 💌</p>
+      <input type="password" id="pass" placeholder="Ijambo ry'ibanga">
+      <br>
+      <button onclick="unlock()">Fungura 💖</button>
+    </div>
+  </div>
+
+  <!-- 💌 CONTENT AFTER UNLOCK -->
+  <div class="card" id="content" style="display:none;">
+    <h1>❤️ MK Grace ❤️</h1>
+    <p id="msg"></p>
+    <div class="heart">❤️</div>
+   
+    <button onclick="changeMsg()">Kanda hano 🥰</button>
+    <button onclick="toggleDark()">🌙 Night mode</button>
+    <button onclick="playSong()">🎵 Reka twumve Icyatsi n'Ururo</button>
+
+    <div id="player"></div>
+    <div class="footer">Made for you 💕</div>
+  </div>
+
+  <script>
+    /* 🔒 Password */
+    const correctPassword = "Bb@bb";
+    function unlock() {
+      const p = document.getElementById("pass").value;
+      if (p === correctPassword) {
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("content").style.display = "flex";
+        typeEffect(messages[0]);
+      } else {
+        alert("Ijambo ry'ibanga si ryo 😢");
+      }
+    }
+
+    /* ✍️ Typing & messages */
+    const messages = [
+      "Uri impano y'umutima wanjye 💖",
+      "Ndagukunda cyane MK Grace ❤️",
+      "Uri umunezero w'ubuzima bwanjye 😊",
+      "Umutima wanjye wahisemo wowe 💕",
+      "Nzaguhitamo buri munsi, iteka 💍",
+      "Urukundo rwawe rutuma numva ndi muzima 💖",
+      "its END Babe!!! 😊"
+    ];
+
+    let char = 0;
+    const speed = 60;
+    const msgEl = document.getElementById("msg");
+
+    function typeEffect(text) {
+      msgEl.innerHTML = "";
+      char = 0;
+      function typing() {
+        if (char < text.length) {
+          msgEl.innerHTML += text.charAt(char);
+          char++;
+          setTimeout(typing, speed);
+        }
+      }
+      typing();
+    }
+
+    function changeMsg() {
+      const random = Math.floor(Math.random() * messages.length);
+      typeEffect(messages[random]);
+    }
+
+    /* 🌙 Dark mode */
+    function toggleDark() {
+      document.body.classList.toggle("dark");
+    }
+
+    /* 📅 Countdown */
+    const startDate = new Date("2024-01-01");
+    const today = new Date();
+    const diff = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+    document.getElementById("days").innerText =
+      "Tumaze iminsi " + diff + " dukundana 💞";
+
+    /* 🎵 Play YouTube embed */
+    function playSong() {
+      document.getElementById("player").innerHTML = `
+        <iframe 
+          src="https://www.youtube.com/embed/EPN6mu2AwY8?autoplay=1" 
+          allow="autoplay; encrypted-media"
+        ></iframe>`;
+    }
+  </script>
+
+</body>
+</html>
